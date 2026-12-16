@@ -202,10 +202,11 @@ results/
   phase4_cache_benchmark.csv
   phase4_python_comparison.csv
   phase4_python_comparison_summary.txt
-Build
-g++ -std=c++17 -Iinclude src/main.cpp src/bpe.cpp src/tokenizer_assets.cpp src/byte_encoder.cpp src/thread_pool.cpp -lpcre2-8 -pthread -O2 -o tokenizer_test
+Build (needs CMake 3.14+ and libpcre2-dev)
+cmake -S . -B build
+cmake --build build -j
 Run C++ benchmark
-./tokenizer_test
+./build/parallel_bpe_tokenizer
 
 This runs the benchmark over the 10K-document corpus and writes results to the results/ directory.
 
